@@ -3,6 +3,7 @@ package com.example.app.anxiety;
 import com.example.app.session.Session;
 import com.example.app.setting.Settings;
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,7 +18,7 @@ public class AnxietyLevel {
     @JoinColumn(name = "session_id", nullable = false)
     private Session session;
 
-    @Column(nullable = false)
+    @Column(name = "anxiety_value", nullable = false)
     private Integer value;
 
     @Column(nullable = false)
@@ -31,15 +32,47 @@ public class AnxietyLevel {
     @Column(nullable = false)
     private SudType status;
 
-    public Long getId() { return id; }
-    public Session getSession() { return session; }
-    public void setSession(Session session) { this.session = session; }
-    public Integer getValue() { return value; }
-    public void setValue(Integer value) { this.value = value; }
-    public LocalDateTime getTime() { return time; }
-    public void setTime(LocalDateTime time) { this.time = time; }
-    public Settings getSetting() { return setting; }
-    public void setSetting(Settings setting) { this.setting = setting; }
-    public SudType getStatus() { return status; }
-    public void setStatus(SudType status) { this.status = status; }
+    public Long getId() {
+        return id;
+    }
+
+    public Session getSession() {
+        return session;
+    }
+
+    public void setSession(Session session) {
+        this.session = session;
+    }
+
+    public Integer getValue() {
+        return value;
+    }
+
+    public void setValue(Integer value) {
+        this.value = value;
+    }
+
+    public LocalDateTime getTime() {
+        return time;
+    }
+
+    public void setTime(LocalDateTime time) {
+        this.time = time;
+    }
+
+    public Settings getSetting() {
+        return setting;
+    }
+
+    public void setSetting(Settings setting) {
+        this.setting = setting;
+    }
+
+    public SudType getStatus() {
+        return status;
+    }
+
+    public void setStatus(SudType status) {
+        this.status = status;
+    }
 }

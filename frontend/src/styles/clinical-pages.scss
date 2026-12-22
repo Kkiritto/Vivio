@@ -1,0 +1,653 @@
+.clinical-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clinical-card {
+  padding: 21px;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.clinical-breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.clinical-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--primary-dark);
+  font-size: 12px;
+}
+
+.clinical-breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.clinical-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.clinical-page-heading h1 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 20px;
+}
+
+.clinical-page-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.clinical-patient-info {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.7fr;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8f6fc;
+}
+
+.clinical-patient-info > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.clinical-patient-info > div > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.clinical-patient-info > div > strong {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.clinical-empty {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f8f6fc;
+  text-align: center;
+}
+
+.clinical-empty h1,
+.clinical-empty h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+.clinical-empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.clinical-empty--compact {
+  min-height: 120px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.clinical-success-message {
+  margin: 12px 0 0;
+  color: #638852;
+  font-size: 11px;
+}
+
+.clinical-muted-text {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ---------- Иерархия страхов ---------- */
+
+.hierarchy-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.hierarchy-list-panel,
+.hierarchy-editor {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 13px;
+  background: #f8f6fc;
+}
+
+.hierarchy-list-panel h2 {
+  margin: 0 0 13px;
+  color: var(--primary-dark);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hierarchy-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hierarchy-step {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.hierarchy-step--active {
+  border-color: var(--primary);
+}
+
+.hierarchy-step__select {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hierarchy-step__number {
+  display: inline-flex;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #f0eafb;
+  color: var(--primary-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hierarchy-step__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hierarchy-step__text strong,
+.hierarchy-step__text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hierarchy-step__text strong {
+  color: var(--primary-dark);
+  font-size: 10px;
+}
+
+.hierarchy-step__text span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.hierarchy-step__order {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.hierarchy-step__order button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.hierarchy-step__order button {
+  width: 26px;
+  height: 24px;
+}
+
+.hierarchy-step__order button:hover:not(:disabled),
+.icon-button:hover {
+  background: #eee8f8;
+  color: var(--primary-dark);
+}
+
+.hierarchy-step__order button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.hierarchy-add-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.hierarchy-editor__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hierarchy-editor__heading > div > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.hierarchy-editor__heading h2 {
+  margin: 4px 0 0;
+  color: var(--primary-dark);
+  font-size: 15px;
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-button--danger:hover {
+  background: #fdeaea;
+  color: #b52828;
+}
+
+.hierarchy-editor .form-field > span {
+  font-size: 10px;
+}
+
+.hierarchy-editor .form-control {
+  min-height: 35px;
+  border-color: #e5e0ef;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.hierarchy-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.hierarchy-save-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* ---------- Отчёты ---------- */
+
+.report-summary-strip {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 0.8fr));
+  gap: 12px;
+  margin-bottom: 13px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f8f6fc;
+}
+
+.report-summary-strip > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.report-summary-strip span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.report-summary-strip strong {
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+.report-summary-strip small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.report-session-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #eeeaf4;
+  border-radius: 10px;
+}
+
+.report-session-details > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.report-session-details span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.report-session-details strong {
+  overflow: hidden;
+  color: var(--primary-dark);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.report-chart-card,
+.report-notes-card,
+.report-history {
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f8f6fc;
+}
+
+.clinical-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clinical-section-heading h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 12px;
+}
+
+.clinical-section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.report-session-select {
+  width: 155px;
+  min-height: 31px;
+  padding: 0 8px;
+  font-size: 9px;
+}
+
+.clinical-chart {
+  width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.clinical-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-grid-line {
+  stroke: #dcd6e8;
+  stroke-width: 1;
+}
+
+.chart-axis-label,
+.chart-point-label {
+  fill: #8583b1;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.chart-point-value {
+  fill: #393780;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.chart-main-line {
+  stroke: #514b9c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-main-point {
+  fill: #514b9c;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.chart-before-line {
+  stroke: #7954bd;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-after-line {
+  stroke: #79a971;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-before-point {
+  fill: #7954bd;
+}
+
+.chart-after-point {
+  fill: #79a971;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.chart-legend__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chart-legend__dot--before {
+  background: #7954bd;
+}
+
+.chart-legend__dot--after {
+  background: #79a971;
+}
+
+.report-notes-card {
+  margin-top: 13px;
+}
+
+.report-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.report-note {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.report-note time {
+  color: var(--primary);
+  font-size: 9px;
+}
+
+.report-note p {
+  margin: 5px 0 0;
+  color: var(--primary-dark);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.report-history {
+  margin-top: 13px;
+}
+
+.report-table-wrap {
+  width: 100%;
+  margin-top: 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.report-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  color: var(--primary-dark);
+  font-size: 10px;
+}
+
+.report-table th,
+.report-table td {
+  max-width: 220px;
+  padding: 10px 9px;
+  border-bottom: 1px solid #eeeaf4;
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-table th {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.report-table td:last-child {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.report-table tbody tr {
+  cursor: pointer;
+}
+
+.report-table tbody tr:hover,
+.report-table__row--selected {
+  background: #f3eefb;
+}
+
+.report-table__empty {
+  padding: 22px;
+  color: var(--muted);
+  text-align: center !important;
+  cursor: default;
+}
+
+/* ---------- Адаптивность ---------- */
+
+@media (max-width: 900px) {
+  .hierarchy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .clinical-card {
+    padding: 14px;
+  }
+
+  .clinical-patient-info {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hierarchy-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-session-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-chart-card,
+  .report-notes-card,
+  .report-history {
+    padding: 12px;
+  }
+
+  .report-session-select {
+    width: 125px;
+  }
+}

@@ -2,6 +2,7 @@ package com.example.app.session;
 
 import com.example.app.session.dto.SessionDtos.*;
 import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,49 +18,79 @@ public class SessionController {
     }
 
     @PostMapping
-    public SessionReportResponse start(@Valid @RequestBody StartSessionRequest req) {
-        return service.start(req);
+    public SessionReportResponse start(
+            Authentication auth,
+            @Valid @RequestBody StartSessionRequest req
+    ) {
+        return service.start(auth.getName(), req);
     }
 
     @GetMapping("/{id}")
-    public SessionReportResponse getReport(@PathVariable Long id) {
-        return service.getReport(id);
+    public SessionReportResponse getReport(
+            Authentication auth,
+            @PathVariable Long id
+    ) {
+        return service.getReport(auth.getName(), id);
     }
 
     @GetMapping("/client/{clientId}")
-    public List<SessionReportResponse> listByClient(@PathVariable Long clientId) {
-        return service.listByClient(clientId);
+    public List<SessionReportResponse> listByClient(
+            Authentication auth,
+            @PathVariable Long clientId
+    ) {
+        return service.listByClient(auth.getName(), clientId);
     }
 
     @PostMapping("/{id}/settings")
-    public SessionReportResponse updateSettings(@PathVariable Long id,
-                                                @Valid @RequestBody UpdateDifficultyRequest req) {
-        return service.updateSettings(id, req);
+    public SessionReportResponse updateSettings(
+            Authentication auth,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateDifficultyRequest req
+    ) {
+        return service.updateSettings(auth.getName(), id, req);
     }
 
     @PostMapping("/{id}/pauses")
-    public PauseItem startPause(@PathVariable Long id, @Valid @RequestBody PauseRequest req) {
-        return service.startPause(id, req);
+    public PauseItem startPause(
+            Authentication auth,
+            @PathVariable Long id,
+            @Valid @RequestBody PauseRequest req
+    ) {
+        return service.startPause(auth.getName(), id, req);
     }
 
     @PatchMapping("/pauses/{pauseId}/resume")
-    public PauseItem resumePause(@PathVariable Long pauseId) {
-        return service.resumePause(pauseId);
+    public PauseItem resumePause(
+            Authentication auth,
+            @PathVariable Long pauseId
+    ) {
+        return service.resumePause(auth.getName(), pauseId);
     }
 
     @PostMapping("/{id}/notes")
-    public NoteItem addNote(@PathVariable Long id, @Valid @RequestBody AddNoteRequest req) {
-        return service.addNote(id, req);
+    public NoteItem addNote(
+            Authentication auth,
+            @PathVariable Long id,
+            @Valid @RequestBody AddNoteRequest req
+    ) {
+        return service.addNote(auth.getName(), id, req);
     }
 
     @PostMapping("/{id}/sud")
-    public SudItem addSud(@PathVariable Long id, @Valid @RequestBody AddSudRequest req) {
-        return service.addSud(id, req);
+    public SudItem addSud(
+            Authentication auth,
+            @PathVariable Long id,
+            @Valid @RequestBody AddSudRequest req
+    ) {
+        return service.addSud(auth.getName(), id, req);
     }
 
     @PostMapping("/{id}/finish")
-    public SessionReportResponse finish(@PathVariable Long id,
-                                        @RequestParam(required = false) Integer sudAfter) {
-        return service.finish(id, sudAfter);
+    public SessionReportResponse finish(
+            Authentication auth,
+            @PathVariable Long id,
+            @RequestParam(required = false) Integer sudAfter
+    ) {
+        return service.finish(auth.getName(), id, sudAfter);
     }
 }
